@@ -6,7 +6,7 @@
 # Stage 2 layers the official Run image with the identity plugin, the OpenTMF
 # RBAC gate, the glue jar and the configuration.
 
-ARG RUN_VERSION=1.2.0
+ARG RUN_VERSION=1.3.1
 
 FROM maven:3.9-eclipse-temurin-17 AS glue
 COPY sso-chain /build
@@ -15,7 +15,7 @@ RUN mvn -B -q package
 
 FROM cadenzaflow/cadenzaflow-bpm-platform:run-${RUN_VERSION}
 
-ARG PLUGIN_VERSION=1.0.0
+ARG PLUGIN_VERSION=1.1.2
 ARG RBAC_VERSION=1.1.1
 ARG NEXUS=https://nexus.cadenzaflow.com/repository/cadenzaflow-nexus
 ARG CENTRAL=https://repo1.maven.org/maven2
@@ -31,7 +31,7 @@ ADD ${CENTRAL}/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar /opt/
 
 # --- token-claim RBAC gate (OpenTMF, Maven Central) ---
 ADD ${CENTRAL}/org/opentmf/security/openid-rbac-security/${RBAC_VERSION}/openid-rbac-security-${RBAC_VERSION}.jar /opt/cadenzaflow/configuration/userlib/
-ADD ${CENTRAL}/org/springframework/security/spring-security-oauth2-resource-server/6.5.10/spring-security-oauth2-resource-server-6.5.10.jar /opt/cadenzaflow/configuration/userlib/
+ADD ${CENTRAL}/org/springframework/security/spring-security-oauth2-resource-server/6.5.11/spring-security-oauth2-resource-server-6.5.11.jar /opt/cadenzaflow/configuration/userlib/
 
 # --- scoped SSO login chain (built in stage 1) ---
 COPY --from=glue /build/target/scoped-sso-chain-1.0.0.jar /opt/cadenzaflow/configuration/userlib/

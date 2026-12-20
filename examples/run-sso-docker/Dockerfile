@@ -4,10 +4,10 @@
 #     + the validated SSO configuration from ./config
 #     + the --oauth2 module flag (activates Spring Security oauth2)
 
-ARG RUN_VERSION=1.2.0
+ARG RUN_VERSION=1.3.1
 FROM cadenzaflow/cadenzaflow-bpm-platform:run-${RUN_VERSION}
 
-ARG PLUGIN_VERSION=1.0.0
+ARG PLUGIN_VERSION=1.1.2
 ARG NEXUS=https://nexus.cadenzaflow.com/repository/cadenzaflow-nexus
 ARG CENTRAL=https://repo1.maven.org/maven2
 
