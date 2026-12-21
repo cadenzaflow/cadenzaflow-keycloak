@@ -1,8 +1,8 @@
 # CadenzaFlow Run + Keycloak SSO — buildable Docker example
 
 A complete, self-contained single-sign-on setup you can build and run in one
-command: CadenzaFlow Run 1.2.0 + the `cadenzaflow-keycloak` identity plugin
-1.0.0 + Keycloak 26 with a demo realm. The configuration is the one validated
+command: CadenzaFlow Run 1.3.1 + the `cadenzaflow-keycloak` identity plugin
+1.1.2 + Keycloak 26 with a demo realm. The configuration is the one validated
 end-to-end against a live Keycloak (login redirect, real-browser SSO
 round-trip, identity federation, admin authorization seeding).
 
@@ -72,7 +72,7 @@ group-based authorization then applies to REST calls.
 
 | File | Purpose |
 |---|---|
-| `Dockerfile` | Layers on the official [`cadenzaflow/cadenzaflow-bpm-platform:run-1.2.0`](https://hub.docker.com/r/cadenzaflow/cadenzaflow-bpm-platform) image: plugin jar (CadenzaFlow Nexus) + its deps (Maven Central) + `config/default.yml` + `--oauth2` |
+| `Dockerfile` | Layers on the official [`cadenzaflow/cadenzaflow-bpm-platform:run-1.3.1`](https://hub.docker.com/r/cadenzaflow/cadenzaflow-bpm-platform) image: plugin jar (CadenzaFlow Nexus) + its deps (Maven Central) + `config/default.yml` + `--oauth2` |
 | `docker-compose.yml` | Keycloak 26 (demo realm auto-import, `KC_HOSTNAME` pinned) + the built image |
 | `config/default.yml` | The validated SSO recipe: oauth2 client (split-URL variant), plugin registration, `authorization.enabled` |
 | `realm/cadenzaflow-realm.json` | Demo realm: confidential client + service-account roles, `cadenzaflow-admin` group, demo users |

@@ -18,12 +18,12 @@ on:
       version_cadenzaflow:
         description: 'CadenzaFlow platform version to consume'
         required: false
-        default: '1.2.1'
+        default: '1.3.1'
         type: string
       version_plugin:
         description: 'cadenzaflow-keycloak-4 version to consume'
         required: false
-        default: '1.1.1'
+        default: '1.1.2'
         type: string
   schedule:
     - cron: '0 3 * * 1' # Monday morning - flags the day the platform fix lands
@@ -47,8 +47,8 @@ jobs:
         working-directory: examples/boot4-app
         run: |
           mvn -B verify \
-            -Dversion.cadenzaflow=${{ inputs.version_cadenzaflow || '1.2.1' }} \
-            -Dversion.cadenzaflow-keycloak=${{ inputs.version_plugin || '1.1.1' }}
+            -Dversion.cadenzaflow=${{ inputs.version_cadenzaflow || '1.3.1' }} \
+            -Dversion.cadenzaflow-keycloak=${{ inputs.version_plugin || '1.1.2' }}
 
       - name: Upload surefire/failsafe reports
         if: always()

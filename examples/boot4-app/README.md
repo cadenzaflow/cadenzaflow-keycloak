@@ -2,11 +2,11 @@
 
 A realistic embedded application — the shape customers actually build:
 
-* **Spring Boot 4** (`spring-boot-starter-parent` 4.0.7, Spring Framework 7)
+* **Spring Boot 4** (`spring-boot-starter-parent` 4.1.1, Spring Framework 7)
 * **`cadenzaflow-bpm-spring-boot-starter-4`** — the engine, auto-configured
 * **`cadenzaflow-keycloak-4`** — users and groups read live from Keycloak
-* everything resolved from **published artifacts** (CadenzaFlow Nexus +
-  Maven Central), not from a local build
+* everything resolved from **published artifacts** on Maven Central, not
+  from a local build
 
 The application code is deliberately tiny: one `@SpringBootApplication` class
 that publishes the identity plugin as a bean, bound from
@@ -34,8 +34,8 @@ mvn verify -Dversion.cadenzaflow=1.2.0      # e.g. to reproduce the old failure
 
 ## Status: green against published artifacts (platform ≥ 1.2.1)
 
-Verified 2026-07-27 in a **clean local repository**, resolving only from the
-CadenzaFlow Nexus and Maven Central: platform **1.2.1** + plugin **1.1.1** →
+Verified 2026-12-20 in a **clean local repository**, resolving only from
+Maven Central: platform **1.3.1** + plugin **1.1.2** →
 2/2 tests, engine boots on Spring Boot 4 / Spring Framework 7, users and
 groups federate from a real Keycloak, admin authorizations seeded. This runs
 in CI on every push.

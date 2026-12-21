@@ -122,7 +122,7 @@ distribution have not been tested with the plugin yet.
 
 Goal: log into the CadenzaFlow webapps with a Keycloak user; users and groups
 come from Keycloak (nothing is created in the engine DB). Validated against
-Keycloak 26 with CadenzaFlow Run 1.2.0 and 1.3.0.
+Keycloak 26 with CadenzaFlow Run 1.2.0, 1.3.0 and 1.3.1.
 
 > How authentication, identity federation and authorization fit together —
 > including why **Keycloak groups (not token roles) drive permissions** and

@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.0.7</version>
+    <version>4.1.1</version>
     <relativePath/>
   </parent>
 
@@ -25,22 +25,15 @@
 
   <properties>
     <java.version>17</java.version>
-    <version.cadenzaflow>1.2.1</version.cadenzaflow>
+    <version.cadenzaflow>1.3.1</version.cadenzaflow>
     <!-- the Spring 7 line of the plugin: Boot 4 runs Spring Framework 7,
          where the spring-6 compiled jar fails with IncompatibleClassChangeError -->
-    <version.cadenzaflow-keycloak>1.1.1</version.cadenzaflow-keycloak>
+    <version.cadenzaflow-keycloak>1.1.2</version.cadenzaflow-keycloak>
     <version.testcontainers-keycloak>4.1.1</version.testcontainers-keycloak>
     <!-- must match what testcontainers-keycloak brings in, see
          https://github.com/dasniko/testcontainers-keycloak/blob/main/docs/versions.md -->
     <version.testcontainers>1.21.4</version.testcontainers>
   </properties>
-
-  <repositories>
-    <repository>
-      <id>cadenzaflow-nexus</id>
-      <url>https://nexus.cadenzaflow.com/repository/cadenzaflow-nexus</url>
-    </repository>
-  </repositories>
 
   <dependencies>
     <dependency>
